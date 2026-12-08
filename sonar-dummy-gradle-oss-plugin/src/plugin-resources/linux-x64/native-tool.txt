@@ -1,0 +1,1 @@
+Dummy platform-specific resource, fetched on demand by SonarQube for IDE.
