@@ -28,10 +28,18 @@ sonarqube {
   }
 }
 
+// Plugin ZIP packaging: the JAR under plugin/ and static resources under resources/,
+// named <artifactId>-<version>.zip like the JAR
+def pluginZip = tasks.register('pluginZip', Zip) {
+  into('plugin') { from tasks.named('jar') }
+  into('resources') { from 'src/plugin-resources' }
+}
+
 publishing {
   publications {
     mavenJava(MavenPublication) {
       from components.java
+      artifact pluginZip
       pom {
         name = project.name
         description = project.description

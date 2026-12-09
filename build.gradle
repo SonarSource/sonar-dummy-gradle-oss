@@ -113,7 +113,7 @@ artifactory {
       publishPom = true
       publishIvy = false
     }
-    clientConfig.info.addEnvironmentProperty('ARTIFACTS_TO_PUBLISH', 'org.sonarsource.dummy:sonar-dummy-gradle-oss-plugin:jar,org.sonarsource.dummy:sonar-dummy-gradle-oss-plugin:json:cyclonedx')
+    clientConfig.info.addEnvironmentProperty('ARTIFACTS_TO_PUBLISH', 'org.sonarsource.dummy:sonar-dummy-gradle-oss-plugin:jar,org.sonarsource.dummy:sonar-dummy-gradle-oss-plugin:zip,org.sonarsource.dummy:sonar-dummy-gradle-oss-plugin:json:cyclonedx')
   }
 
   clientConfig.info.setBuildName('sonar-dummy-gradle-oss')
