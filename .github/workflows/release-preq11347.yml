@@ -1,0 +1,34 @@
+name: release-preq11347
+
+# yamllint disable-line rule:truthy
+on:
+  workflow_dispatch:
+
+jobs:
+  resolve:
+    runs-on: sonar-xs
+    permissions:
+      contents: read
+      statuses: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" \
+            --jq '.statuses[] | select(.context == "repox-master") | .description' \
+            | sed -n "s/.*build of '\([^']*\)'.*/\1/p" | head -1)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: resolve
+    permissions:
+      id-token: write
+      contents: write
+    uses: SonarSource/gh-action_release/.github/workflows/main.yaml@master
+    with:
+      version: ${{ needs.resolve.outputs.version }}
+      isDummyProject: true
